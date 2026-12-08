@@ -1,0 +1,105 @@
+import { FEATURES } from '../../services/apiEngine/constants.js';
+
+export const RAILRADAR_CAPABILITIES = Object.freeze({
+  [FEATURES.LIVE_TRAIN_STATUS]: {
+    supported: true,
+    method: 'GET',
+    path: (params) => `/v1/trains/${encodeURIComponent(params.trainNumber)}/live`,
+    query: (params) => (params.date ? { date: params.date } : {}),
+    planRequired: 'free',
+    notes: 'Verified in railradar.in/docs',
+  },
+  [FEATURES.TRAIN_SEARCH]: {
+    supported: true,
+    method: 'GET',
+    path: () => '/v1/lookup/search/trains',
+    query: (params) => ({ q: params.query }),
+    planRequired: 'free',
+    notes: 'Verified in railradar.in/docs',
+  },
+  [FEATURES.TRAIN_SCHEDULE]: {
+    supported: true,
+    method: 'GET',
+    path: (params) => `/v1/trains/${encodeURIComponent(params.trainNumber)}`,
+    query: () => ({}),
+    planRequired: 'free',
+    notes: 'Verified in railradar.in/docs',
+  },
+  [FEATURES.TRAIN_ROUTE]: {
+    supported: true,
+    method: 'GET',
+    path: (params) => `/v1/trains/${encodeURIComponent(params.trainNumber)}/route`,
+    query: () => ({}),
+    planRequired: 'free',
+    notes: 'Verified in railradar.in/docs',
+  },
+  [FEATURES.STATION_SEARCH]: {
+    supported: true,
+    method: 'GET',
+    path: () => '/v1/lookup/search/stations',
+    query: (params) => ({ q: params.query }),
+    planRequired: 'free',
+    notes: 'Verified in railradar.in/docs',
+  },
+  [FEATURES.LIVE_STATION_BOARD]: {
+    supported: true,
+    method: 'GET',
+    path: (params) => `/v1/stations/${encodeURIComponent(params.stationCode)}/live`,
+    query: (params) => (params.hours ? { hours: params.hours } : {}),
+    planRequired: 'free',
+    notes: 'Verified in railradar.in/docs',
+  },
+  [FEATURES.PNR_STATUS]: {
+    supported: true,
+    method: 'GET',
+    path: (params) => `/v1/pnr/${encodeURIComponent(params.pnr)}`,
+    query: () => ({}),
+    planRequired: 'free',
+    notes: 'Verified in railradar.in/docs',
+  },
+  [FEATURES.SEAT_AVAILABILITY]: {
+    supported: true,
+    method: 'GET',
+    path: (params) => `/v1/trains/${encodeURIComponent(params.trainNumber)}/seats`,
+    query: (params) => ({
+      from: params.from,
+      to: params.to,
+      date: params.date,
+      classCode: params.classCode,
+      quota: params.quota,
+    }),
+    planRequired: 'free',
+    notes: 'Verified in railradar.in/docs',
+  },
+  [FEATURES.FARE]: {
+    supported: true,
+    method: 'GET',
+    path: (params) => `/v1/trains/${encodeURIComponent(params.trainNumber)}/fare`,
+    query: (params) => ({
+      from: params.from,
+      to: params.to,
+      classCode: params.classCode,
+      quota: params.quota,
+    }),
+    planRequired: 'free',
+    notes: 'Verified in railradar.in/docs',
+  },
+  [FEATURES.COACH_POSITION]: {
+    supported: true,
+    method: 'GET',
+    path: (params) =>
+      params.stationCode
+        ? `/v1/trains/${encodeURIComponent(params.trainNumber)}/coaches/${encodeURIComponent(params.stationCode)}`
+        : `/v1/trains/${encodeURIComponent(params.trainNumber)}/coaches`,
+    query: () => ({}),
+    planRequired: 'free',
+    notes: 'Verified in railradar.in/docs',
+  },
+  [FEATURES.PLATFORM_INFORMATION]: {
+    supported: false,
+    method: null,
+    path: null,
+    planRequired: 'unknown',
+    notes: 'UNKNOWN — No standalone platform endpoint documented in railradar.in/docs',
+  },
+});

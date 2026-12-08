@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('railtrack-theme');
+          var theme = stored === 'dark' || stored === 'light' || stored === 'system' ? stored : 'light';
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          var isDark =
+            theme === 'dark' ||
+            (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (meta) {
+            meta.content = theme === 'system' ? 'light dark' : theme;
+          }
+          document.documentElement.classList.toggle('dark', isDark);
+        } catch (e) {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+    <title>RailTrack — Indian Railway Tracking & Travel Companion</title>
+    <link rel="icon" type="image/svg+xml" href="/railtrack-icon.svg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

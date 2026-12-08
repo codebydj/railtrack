@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #F5F7FB;
+  --color-card: #FFFFFF;
+  --color-elevated: #F8FAFC;
+  --color-border: #E2E8F0;
+  --color-text-primary: #172033;
+  --color-text-secondary: #53627A;
+
+  color-scheme: light dark;
+  accent-color: #2563EB;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+html.dark {
+  --color-bg: #0B1220;
+  --color-card: #111C30;
+  --color-elevated: #17243C;
+  --color-border: #243554;
+  --color-text-primary: #F1F5F9;
+  --color-text-secondary: #A3B3C9;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle accessible focus ring */
+:focus-visible {
+  outline: 2px solid #2563EB;
+  outline-offset: 2px;
+}
+
+/* Custom scrollbar styling */
+:root {
+  scrollbar-color: #CBD5E1 transparent;
+}
+
+html.dark {
+  scrollbar-color: #334155 transparent;
+}
+
+/* Native dialog drawer backdrop */
+dialog.mobile-drawer {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  max-width: none;
+  max-height: none;
+  width: 100dvw;
+  height: 100dvh;
+  background: transparent;
+}
+
+dialog.mobile-drawer::backdrop {
+  background: rgba(10, 19, 36, 0.55);
+  backdrop-filter: blur(2px);
+}

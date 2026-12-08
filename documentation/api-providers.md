@@ -12,12 +12,12 @@ All provider credentials are stored **server-side only** in `backend/.env` (or R
   - `GET /v1/trains/search`
   - `GET /v1/train/:number/schedule`
   - `GET /v1/train/:number/route`
-  - `GET /v1/stations/search`
   - `GET /v1/stations/:code/board`
   - `GET /v1/pnr/:pnr`
   - `GET /v1/train/:number/fare`
   - `GET /v1/train/:number/coach-composition`
   - `GET /v1/station/:code/platforms`
+- **Discrepancy / Unavailable:** Although `GET /v1/stations/search` is listed in docs, live verification against `https://railengine.vercel.app/v1/stations/search` returned `404 NOT_FOUND`. `station_search` is marked unavailable in the adapter so requests route to RailRadar → RailCore.
 
 ## 2. RailCore
 - **Documentation:** `https://railcore.tech/docs`
@@ -41,7 +41,7 @@ All provider credentials are stored **server-side only** in `backend/.env` (or R
 - **Documentation:** `https://railradar.in/docs`
 - **Base URL:** `https://api.railradar.in`
 - **Authentication:** `Authorization: Bearer <RAILRADAR_API_KEY>`
-- **Free Tier Quota:** **100–500 requests / month** (free tier documentation varies; configured conservatively at 100/month), **10–30 requests / minute**
+- **Free Tier Quota:** Conservative adapter defaults are **100 requests / month** and **10 requests / minute** (documentation varies between 100–500/month and 10–30/min). Live responses from `api.railradar.in` currently return `X-RateLimit-Limit-Month: 500` and `X-RateLimit-Limit-Min: 30`, which `quotaManager` reads dynamically when available.
 - **Billing Rule:** `429 Too Many Requests` responses still count against monthly quota. Tracks `X-RateLimit-Limit-Month`, `X-RateLimit-Remaining-Month`, `X-RateLimit-Limit-Min`, `X-RateLimit-Remaining-Min`.
 - **Verified Endpoints:**
   - `GET /v1/trains/:number/live`

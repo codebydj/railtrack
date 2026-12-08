@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Check, Globe, Info, Monitor, Moon, ShieldCheck, Sun } from 'lucide-react';
+import { Check, ChevronDown, Globe, Info, Monitor, Moon, ShieldCheck, Sun } from 'lucide-react';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Card } from '../components/ui/Card';
 import { Badge } from '../components/ui/Badge';
@@ -10,6 +11,7 @@ import { API_CONFIG, APP_INFO, VERSION_HISTORY } from '../config/api';
 export function SettingsPage() {
   const { theme, systemTheme, setTheme } = useTheme();
   const { status, healthData } = useSystemStatus();
+  const [showVersions, setShowVersions] = useState(false);
 
   const themeOptions = [
     {
@@ -198,9 +200,15 @@ export function SettingsPage() {
         </div>
       </Card>
 
-      {/* Version History & Features Added */}
+      {/* Version History & Features Added (Collapsible + Fixed Height) */}
       <Card padding="p-6">
-        <div className="mb-4 flex items-center justify-between gap-2">
+        <button
+          type="button"
+          onClick={() => setShowVersions((prev) => !prev)}
+          aria-expanded={showVersions}
+          aria-controls="version-history-panel"
+          className="flex w-full items-center justify-between gap-3 text-left"
+        >
           <div>
             <h2 className="text-base font-semibold text-ink-primary">
               Version History & Features Added
@@ -209,29 +217,42 @@ export function SettingsPage() {
               Incremental milestones and capabilities delivered in RailTrack.
             </p>
           </div>
-          <Badge variant="info">v{APP_INFO.version}</Badge>
-        </div>
+          <div className="flex shrink-0 items-center gap-2.5">
+            <Badge variant="info">v{APP_INFO.version}</Badge>
+            <ChevronDown
+              className={`h-4 w-4 text-ink-secondary transition-transform duration-200 ${
+                showVersions ? 'rotate-180' : ''
+              }`}
+              aria-hidden="true"
+            />
+          </div>
+        </button>
 
-        <div className="space-y-4">
-          {VERSION_HISTORY.map((release) => (
-            <div
-              key={release.version}
-              className="rounded-lg border border-surface-border bg-surface-elevated p-4"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-sm font-semibold text-ink-primary">{release.title}</h3>
-                <Badge variant={release.version === APP_INFO.version ? 'success' : 'neutral'}>
-                  v{release.version}
-                </Badge>
+        {showVersions && (
+          <div
+            id="version-history-panel"
+            className="mt-4 max-h-64 space-y-3 overflow-y-auto pr-1"
+          >
+            {VERSION_HISTORY.map((release) => (
+              <div
+                key={release.version}
+                className="rounded-lg border border-surface-border bg-surface-elevated p-4"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-sm font-semibold text-ink-primary">{release.title}</h3>
+                  <Badge variant={release.version === APP_INFO.version ? 'success' : 'neutral'}>
+                    v{release.version}
+                  </Badge>
+                </div>
+                <ul className="mt-2.5 list-disc space-y-1 pl-5 text-xs leading-relaxed text-ink-secondary">
+                  {release.features.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
               </div>
-              <ul className="mt-2.5 list-disc space-y-1 pl-5 text-xs leading-relaxed text-ink-secondary">
-                {release.features.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </Card>
     </div>
   );

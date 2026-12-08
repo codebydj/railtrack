@@ -103,4 +103,28 @@ describe('Quota Manager & Circuit Breaker', () => {
     cb.recordSuccess('railway_engine');
     assert.equal(cb.getState('railway_engine'), CIRCUIT_STATES.CLOSED);
   });
+
+  it('dynamically updates RailRadar limits from live quota headers while keeping conservative defaults', async () => {
+    const quota = createQuotaManager({ dbProvider: () => null });
+    quota.registerProvider('railradar', { perMinute: 10, perMonth: 100 });
+
+    assert.equal(quota.getUsage('railradar').limits.perMonth, 100);
+    assert.equal(quota.getUsage('railradar').limits.perMinute, 10);
+
+    await quota.recordSuccess('railradar', {
+      feature: FEATURES.STATION_SEARCH,
+      endpoint: '/v1/lookup/search/stations',
+      quotaHeaders: {
+        limitMonth: 500,
+        limitMinute: 30,
+        remainingMonth: 499,
+        remainingMinute: 29,
+      },
+    });
+
+    const updated = quota.getUsage('railradar');
+    assert.equal(updated.limits.perMonth, 500);
+    assert.equal(updated.limits.perMinute, 30);
+    assert.equal(updated.remainingQuota, 499);
+  });
 });

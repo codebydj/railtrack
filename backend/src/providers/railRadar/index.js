@@ -45,21 +45,20 @@ export const createRailRadarAdapter = (overrides = {}) => {
       ])
     );
 
-  const parseQuotaHeaders = (headers = {}) => ({
-    remainingMinute: headers['x-ratelimit-remaining-min']
-      ? Number(headers['x-ratelimit-remaining-min'])
-      : null,
-    remainingDay: null,
-    remainingMonth: headers['x-ratelimit-remaining-month']
-      ? Number(headers['x-ratelimit-remaining-month'])
-      : null,
-    limitMonth: headers['x-ratelimit-limit-month']
-      ? Number(headers['x-ratelimit-limit-month'])
-      : null,
-    limitMinute: headers['x-ratelimit-limit-min']
-      ? Number(headers['x-ratelimit-limit-min'])
-      : null,
-  });
+  const parseQuotaHeaders = (headers = {}) => {
+    const parseNum = (val) =>
+      val !== undefined && val !== null && val !== '' && !Number.isNaN(Number(val))
+        ? Number(val)
+        : null;
+
+    return {
+      remainingMinute: parseNum(headers['x-ratelimit-remaining-min']),
+      remainingDay: null,
+      remainingMonth: parseNum(headers['x-ratelimit-remaining-month']),
+      limitMonth: parseNum(headers['x-ratelimit-limit-month']),
+      limitMinute: parseNum(headers['x-ratelimit-limit-min']),
+    };
+  };
 
   const execute = async (feature, params = {}) => {
     const endpoint = RAILRADAR_CAPABILITIES[feature];

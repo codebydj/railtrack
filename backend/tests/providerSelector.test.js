@@ -4,6 +4,9 @@ import { createProviderSelector } from '../src/services/apiEngine/providerSelect
 import { createCircuitBreaker } from '../src/services/apiEngine/circuitBreaker.js';
 import { createHealthMonitor } from '../src/services/apiEngine/healthMonitor.js';
 import { createQuotaManager } from '../src/services/apiEngine/quotaManager.js';
+import { createRailwayEngineAdapter } from '../src/providers/railwayEngine/index.js';
+import { createRailCoreAdapter } from '../src/providers/railCore/index.js';
+import { createRailRadarAdapter } from '../src/providers/railRadar/index.js';
 import { FEATURES } from '../src/services/apiEngine/constants.js';
 
 const mockProvider = (id, { configured = true, supported = [] } = {}) => ({
@@ -80,6 +83,25 @@ describe('Provider Selector', () => {
     );
     assert.ok(
       result.skipped.some((s) => s.providerId === 'railway_engine' && s.reason === 'disabled')
+    );
+  });
+
+  it('skips railway_engine for station_search and routes to railradar -> railcore', () => {
+    const engine = createRailwayEngineAdapter({ apiKey: 'k1' });
+    const radar = createRailRadarAdapter({ apiKey: 'k2' });
+    const core = createRailCoreAdapter({ apiKey: 'k3' });
+
+    const selector = createProviderSelector({ providers: [engine, radar, core] });
+    const result = selector.selectProvidersForFeature(FEATURES.STATION_SEARCH);
+
+    assert.deepEqual(
+      result.eligible.map((p) => p.id),
+      ['railradar', 'railcore']
+    );
+    assert.ok(
+      result.skipped.some(
+        (s) => s.providerId === 'railway_engine' && s.reason === 'unsupported_feature'
+      )
     );
   });
 });

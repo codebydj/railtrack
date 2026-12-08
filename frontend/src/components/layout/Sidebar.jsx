@@ -95,9 +95,9 @@ export function Sidebar({ collapsed, onToggleCollapse, mobileOpen, onCloseMobile
 
   return (
     <>
-      {/* Desktop collapsible sidebar */}
+      {/* Desktop collapsible sidebar (fixed to viewport on scroll) */}
       <aside
-        className={`hidden lg:flex lg:flex-col lg:shrink-0 border-r border-surface-border bg-surface-card transition-[width] duration-200 ${
+        className={`hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:shrink-0 border-r border-surface-border bg-surface-card transition-[width] duration-200 ${
           collapsed ? 'w-[72px]' : 'w-64'
         }`}
       >

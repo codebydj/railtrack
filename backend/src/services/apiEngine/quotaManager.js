@@ -169,6 +169,14 @@ export const createQuotaManager = ({ dbProvider = getDb, now = () => Date.now() 
     record.requestsPerMonth += 1;
     record.usedQuota += cost;
 
+    if (typeof quotaHeaders.limitMinute === 'number' && !Number.isNaN(quotaHeaders.limitMinute)) {
+      record.limits.perMinute = quotaHeaders.limitMinute;
+    }
+
+    if (typeof quotaHeaders.limitMonth === 'number' && !Number.isNaN(quotaHeaders.limitMonth)) {
+      record.limits.perMonth = quotaHeaders.limitMonth;
+    }
+
     if (typeof quotaHeaders.remainingMonth === 'number' && !Number.isNaN(quotaHeaders.remainingMonth)) {
       record.remainingQuota = Math.max(0, quotaHeaders.remainingMonth);
     } else if (record.limits.perMonth !== null) {

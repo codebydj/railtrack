@@ -34,12 +34,12 @@ export const RAILWAY_ENGINE_CAPABILITIES = Object.freeze({
     notes: 'Verified in railengine.vercel.app/docs',
   },
   [FEATURES.STATION_SEARCH]: {
-    supported: true,
+    supported: false,
     method: 'GET',
     path: () => '/v1/stations/search',
     query: (params) => ({ q: params.query }),
     planRequired: 'free',
-    notes: 'Verified in railengine.vercel.app/docs',
+    notes: 'Unavailable — GET https://railengine.vercel.app/v1/stations/search returned 404 during live verification',
   },
   [FEATURES.LIVE_STATION_BOARD]: {
     supported: true,
